@@ -82,7 +82,14 @@ const Header = () => {
         {/* Mobile Nav */}
         {isMenuOpen && (
           <nav className="border-t border-border py-4 md:hidden">
-            {navItems.map((item) => (
+            {isSearchOpen && (
+              <div className="mb-3 px-3">
+                <Input
+                  placeholder="Buscar reviews..."
+                  className="border-border bg-secondary text-sm"
+                />
+              </div>
+            )}
               <Link
                 key={item.path}
                 to={item.path}
