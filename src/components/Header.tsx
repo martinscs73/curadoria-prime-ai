@@ -90,6 +90,7 @@ const Header = () => {
                 />
               </div>
             )}
+            {navItems.map((item) => (
               <Link
                 key={item.path}
                 to={item.path}
