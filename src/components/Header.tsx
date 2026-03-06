@@ -51,13 +51,16 @@ const Header = () => {
             {isSearchOpen && (
               <Input
                 placeholder="Buscar reviews..."
-                className="w-48 animate-slide-in border-border bg-secondary text-sm"
+                className="hidden w-48 animate-slide-in border-border bg-secondary text-sm md:block"
               />
             )}
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setIsSearchOpen(!isSearchOpen)}
+              onClick={() => {
+                setIsSearchOpen(!isSearchOpen);
+                setIsMenuOpen(false);
+              }}
               className="text-muted-foreground hover:text-primary"
             >
               <Search className="h-4 w-4" />
@@ -66,7 +69,10 @@ const Header = () => {
               variant="ghost"
               size="icon"
               className="text-muted-foreground hover:text-primary md:hidden"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              onClick={() => {
+                setIsMenuOpen(!isMenuOpen);
+                setIsSearchOpen(false);
+              }}
             >
               {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </Button>
@@ -76,6 +82,14 @@ const Header = () => {
         {/* Mobile Nav */}
         {isMenuOpen && (
           <nav className="border-t border-border py-4 md:hidden">
+            {isSearchOpen && (
+              <div className="mb-3 px-3">
+                <Input
+                  placeholder="Buscar reviews..."
+                  className="border-border bg-secondary text-sm"
+                />
+              </div>
+            )}
             {navItems.map((item) => (
               <Link
                 key={item.path}
